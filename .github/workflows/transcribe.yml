@@ -1,0 +1,23 @@
+name: transcribe-poem
+on:
+  workflow_dispatch:
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install faster-whisper
+        run: pip install faster-whisper
+      - name: Transcribe
+        run: python transcribe.py
+      - name: Upload transcript
+        uses: actions/upload-artifact@v4
+        with:
+          name: poem-transcript
+          path: |
+            transcript.txt
+            segments.json
