@@ -6,7 +6,7 @@ CH = 60.0
 probe = subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","json",SRC])
 dur = float(json.loads(probe)["format"]["duration"])
 print("duration", dur, flush=True)
-model = WhisperModel("large-v3", device="cpu", compute_type="int8")
+model = WhisperModel("model-large-v3", device="cpu", compute_type="int8")
 segs_all = []
 start = 0.0
 while start < dur:
